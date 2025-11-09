@@ -1,0 +1,602 @@
+.animated-background {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.network-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.network-node {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--color-primary);
+  animation: nodePulse 3s ease-in-out infinite;
+}
+
+.node-1 {
+  top: 25%;
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.node-2 {
+  top: 37%;
+  left: 33%;
+  animation-delay: 0.4s;
+}
+
+.node-3 {
+  top: 31%;
+  left: 54%;
+  animation-delay: 0.8s;
+}
+
+.node-4 {
+  top: 43%;
+  left: 75%;
+  animation-delay: 1.2s;
+}
+
+.node-5 {
+  top: 62%;
+  left: 29%;
+  animation-delay: 1.6s;
+}
+
+.node-6 {
+  top: 68%;
+  left: 58%;
+  animation-delay: 2s;
+}
+
+.node-7 {
+  top: 55%;
+  left: 75%;
+  animation-delay: 2.4s;
+}
+
+.node-8 {
+  top: 70%;
+  left: 15%;
+  animation-delay: 2.8s;
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px var(--color-primary);
+  }
+  50% {
+    transform: scale(1.5);
+    box-shadow: 0 0 40px var(--color-primary);
+  }
+}
+
+.network-connections {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.net-line {
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: lineFlow 8s ease-in-out infinite;
+  opacity: 0.4;
+}
+
+.line-1 {
+  animation-delay: 0s;
+}
+
+.line-2 {
+  animation-delay: 0.5s;
+}
+
+.line-3 {
+  animation-delay: 1s;
+}
+
+.line-4 {
+  animation-delay: 1.5s;
+}
+
+.line-5 {
+  animation-delay: 2s;
+}
+
+.line-6 {
+  animation-delay: 2.5s;
+}
+
+.line-7 {
+  animation-delay: 3s;
+}
+
+@keyframes lineFlow {
+  0% {
+    stroke-dashoffset: 300;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -300;
+  }
+}
+
+.data-packet {
+  fill: var(--color-primary);
+  filter: drop-shadow(0 0 8px var(--color-primary));
+}
+
+.binary-stream {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--color-primary);
+  animation: streamMove 15s linear infinite;
+}
+
+.binary-stream span {
+  animation: binaryFlicker 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+.binary-stream span:nth-child(odd) {
+  animation-delay: 0s;
+}
+
+.binary-stream span:nth-child(even) {
+  animation-delay: 0.3s;
+}
+
+.stream-1 {
+  top: 15%;
+  left: -10%;
+  animation-duration: 18s;
+}
+
+.stream-2 {
+  top: 45%;
+  left: -10%;
+  animation-duration: 22s;
+  animation-delay: 3s;
+}
+
+.stream-3 {
+  bottom: 25%;
+  left: -10%;
+  animation-duration: 20s;
+  animation-delay: 6s;
+}
+
+@keyframes streamMove {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes binaryFlicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.code-terminal {
+  position: absolute;
+  background: rgba(95, 195, 208, 0.05);
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  padding: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--color-primary);
+  animation: terminalFloat 8s ease-in-out infinite;
+}
+
+.terminal-1 {
+  top: 20%;
+  right: 15%;
+  animation-delay: 0s;
+}
+
+.terminal-2 {
+  bottom: 30%;
+  left: 10%;
+  animation-delay: 2s;
+}
+
+.terminal-line {
+  margin: 3px 0;
+  animation: terminalType 3s ease-in-out infinite;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid var(--color-primary);
+}
+
+.terminal-line:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.terminal-line:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.terminal-line:nth-child(3) {
+  animation-delay: 2s;
+}
+
+@keyframes terminalFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-15px) scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes terminalType {
+  0%, 100% {
+    width: 0;
+  }
+  50% {
+    width: 100%;
+  }
+}
+
+.data-flow {
+  position: absolute;
+  width: 3px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--color-primary), transparent);
+  animation: dataFlowMove 4s ease-in-out infinite;
+}
+
+.flow-1 {
+  top: -80px;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.flow-2 {
+  top: -80px;
+  left: 45%;
+  animation-delay: 1s;
+}
+
+.flow-3 {
+  top: -80px;
+  right: 30%;
+  animation-delay: 2s;
+}
+
+.flow-4 {
+  top: -80px;
+  right: 10%;
+  animation-delay: 3s;
+}
+
+@keyframes dataFlowMove {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(100vh + 80px));
+    opacity: 0;
+  }
+}
+
+.circuit-board {
+  position: absolute;
+  bottom: 10%;
+  right: 10%;
+  width: 200px;
+  height: 150px;
+  opacity: 0.6;
+}
+
+.circuit-line {
+  position: absolute;
+  background: var(--color-primary);
+  animation: circuitPulse 3s ease-in-out infinite;
+}
+
+.circuit-h-1,
+.circuit-h-2,
+.circuit-h-3 {
+  width: 100%;
+  height: 2px;
+}
+
+.circuit-h-1 {
+  top: 30%;
+  animation-delay: 0s;
+}
+
+.circuit-h-2 {
+  top: 50%;
+  animation-delay: 0.5s;
+}
+
+.circuit-h-3 {
+  top: 70%;
+  animation-delay: 1s;
+}
+
+.circuit-v-1,
+.circuit-v-2 {
+  width: 2px;
+  height: 100%;
+}
+
+.circuit-v-1 {
+  left: 35%;
+  animation-delay: 0.3s;
+}
+
+.circuit-v-2 {
+  left: 70%;
+  animation-delay: 0.8s;
+}
+
+@keyframes circuitPulse {
+  0%, 100% {
+    opacity: 0.3;
+    box-shadow: 0 0 0 var(--color-primary);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--color-primary);
+  }
+}
+
+.circuit-node {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-primary);
+  animation: cnodePulse 2s ease-in-out infinite;
+}
+
+.cnode-1 {
+  top: 30%;
+  left: 35%;
+  animation-delay: 0s;
+}
+
+.cnode-2 {
+  top: 50%;
+  left: 70%;
+  animation-delay: 0.5s;
+}
+
+.cnode-3 {
+  top: 70%;
+  left: 35%;
+  animation-delay: 1s;
+}
+
+.cnode-4 {
+  top: 50%;
+  left: 35%;
+  animation-delay: 1.5s;
+}
+
+@keyframes cnodePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.8);
+  }
+}
+
+.floating-tech {
+  position: absolute;
+  animation: techFloat 10s ease-in-out infinite;
+}
+
+.tech-symbol {
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--color-primary);
+  opacity: 0.5;
+  animation: techRotate 8s linear infinite;
+}
+
+.tech-1 {
+  top: 18%;
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.tech-2 {
+  top: 55%;
+  right: 8%;
+  animation-delay: 2s;
+}
+
+.tech-3 {
+  bottom: 15%;
+  left: 40%;
+  animation-delay: 4s;
+}
+
+@keyframes techFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(180deg);
+  }
+}
+
+@keyframes techRotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.3;
+  }
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: particleFloat 6s ease-in-out infinite;
+}
+
+.particle-1 {
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.particle-2 {
+  top: 25%;
+  left: 60%;
+  animation-delay: 0.5s;
+}
+
+.particle-3 {
+  top: 40%;
+  right: 20%;
+  animation-delay: 1s;
+}
+
+.particle-4 {
+  bottom: 30%;
+  left: 25%;
+  animation-delay: 1.5s;
+}
+
+.particle-5 {
+  bottom: 20%;
+  right: 35%;
+  animation-delay: 2s;
+}
+
+.particle-6 {
+  top: 60%;
+  left: 50%;
+  animation-delay: 2.5s;
+}
+
+.particle-7 {
+  top: 35%;
+  left: 35%;
+  animation-delay: 3s;
+}
+
+.particle-8 {
+  bottom: 40%;
+  right: 15%;
+  animation-delay: 3.5s;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(30px, -50px) scale(1.5);
+    opacity: 0.8;
+  }
+  75% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 1024px) {
+  .code-terminal {
+    transform: scale(0.8);
+  }
+  
+  .circuit-board {
+    transform: scale(0.7);
+  }
+  
+  .floating-tech {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 768px) {
+  .animated-background {
+    opacity: 0.08;
+  }
+  
+  .binary-stream {
+    font-size: 10px;
+    gap: 4px;
+  }
+  
+  .code-terminal {
+    display: none;
+  }
+  
+  .circuit-board {
+    transform: scale(0.5);
+  }
+  
+  .floating-tech {
+    font-size: 32px;
+  }
+  
+  .network-node {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-background * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
